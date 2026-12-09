@@ -1,0 +1,21 @@
+{
+  "name": "nightshift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "https://registry.npmjs.org/@dimforge/rapier3d-compat/-/rapier3d-compat-0.12.0.tgz",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "vite": "6.4.5"
+  },
+  "overrides": {
+    "rollup": "4.67.4"
+  }
+}

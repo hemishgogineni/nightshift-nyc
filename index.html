@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101210"><title>Nightshift — New York Driving Simulator</title><link rel="icon" type="image/svg+xml" href="./assets/mark.svg"><link rel="preload" as="image" href="./assets/menu.webp"><link rel="stylesheet" href="./src/ui/style.css"></head>
+<body><svg aria-hidden="true" class="symbols"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4l14 8-14 8z"/></symbol>
+<symbol id="car" viewBox="0 0 24 24"><path d="m3 13 2-6h13l3 6v5h-3v-2H6v2H3zM3 13h18M6 10h12"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 1 1 12 0M12 2v3M3 7l3 2M21 7l-3 2"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="17" r="2"/><circle cx="19" cy="6" r="2"/><path d="M8 17h7a3 3 0 0 0 0-6h-5a2.5 2.5 0 0 1 0-5h6"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18M8 3v6M16 9v6M10 15v6"/></symbol>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2m-11 4h8"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V3m0 1c5-4 10 4 16 0v10c-6 4-11-4-16 0"/></symbol></defs></svg>
+<canvas id="viewport" aria-label="3D driving world"></canvas>
+<main id="menu"><div class="poster"></div><header><div class="brand"><i class="slashes"></i>NIGHTSHIFT</div><nav aria-label="Main navigation"><button class="nav active" data-go="menu">Main menu</button><button class="nav" data-go="garage">Garage</button><button class="nav" data-go="settings">Settings</button></nav><button class="volume" id="volume" aria-label="Toggle sound"><svg><use href="#sound"/></svg></button></header>
+<section class="hero"><div class="eyebrow"><i></i> OPEN WORLD DRIVING</div><h1>AFTER<br><em>HOURS<span>.</span></em></h1><p>New York City. The streets are yours.</p><div class="actions"><button class="primary" id="drive"><svg><use href="#play"/></svg>Start driving</button><button class="secondary" data-go="garage"><svg><use href="#car"/></svg>Garage</button></div></section>
+<div class="session"><div class="session-title"><span class="tinyline"></span> SESSION OVERVIEW</div><div class="tiles">
+<div class="tile"><svg><use href="#pin"/></svg><div><small>LOCATION</small><strong>New York City</strong></div></div>
+<div class="tile"><svg><use href="#car"/></svg><div><small>ACTIVE VEHICLE</small><strong id="activeCar"></strong></div></div>
+<div class="tile"><svg><use href="#sun"/></svg><div><small>CONDITIONS</small><strong id="conditions">Dusk / Clear</strong></div></div>
+<div class="tile"><svg><use href="#route"/></svg><div><small>GAME MODE</small><strong>Free roam</strong></div></div></div></div>
+<footer><span class="status"><i></i> SYSTEM ONLINE</span><button data-go="controls"><svg><use href="#keyboard"/></svg>Controls</button></footer></main>
+<section id="hud" hidden><div class="driveTop"><div class="brand"><i class="slashes"></i>NIGHTSHIFT</div><button data-go="pause">Pause <kbd>Esc</kbd></button></div><div id="objective"></div><div class="mapBox"><canvas id="map" width="190" height="146"></canvas><strong id="district"></strong></div><div class="instruments"><div><b id="speed">000</b> KM/H</div><meter id="tach" min="0" max="9000" value="900"></meter><small id="revs"></small></div></section>
+<section id="panel" hidden><article id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></article></section><div id="loading" hidden role="status"><i class="slashes"></i><b>Starting engine</b><span>Loading the city and vehicle physics…</span></div><div id="photoBar" hidden>PHOTO MODE <span>Drag to orbit · Scroll to zoom</span><button id="capture">Save photo</button><button id="exitPhoto">Resume</button></div><pre id="debug" hidden></pre><div id="toast" role="status"></div><script type="module" src="./src/main.js"></script></body></html>

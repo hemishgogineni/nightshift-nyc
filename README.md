@@ -1,2 +1,3 @@
-# nightshift-nyc
-A browser driving game built with Three.js and Rapier.
+# Nightshift NYC
+
+A desktop browser driving game built with Three.js, Vite and Rapier. Run `npm ci && npm run dev`. Build the static site with `npm run build`.
